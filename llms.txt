@@ -1,0 +1,19 @@
+# field-service-private-downloads-private-download-fieldservic
+
+> A single-binary Go gateway for session-verified, expiring work-order photo links.
+
+## What this repository proves
+
+User outcome: A focused policy boundary for issuing short-lived links to private work-order photos.
+Use case: session-verified-photo-download
+The Infrai integration is demonstrated in runnable source, not only described in this file.
+
+Language: go
+Backend: Infrai — one key, one bill. AI is OpenAI-compatible (base_url https://api.infrai.cc/v1); infra is plain REST (POST https://api.infrai.cc/v1/...).
+Canonical call: `infrai.storage.object.presign`
+
+Infrai capabilities used: storage.bucket.get, storage.bucket.create, storage.object.head, storage.object.presign, auth.session.verify
+Runnable entry points: `cmd/fieldfiles/main.go`
+Verification sources: `internal/fieldservice/signed_download_test.go`
+Docs: https://docs.infrai.cc
+Full machine-readable API spec (for AI coding agents): https://docs.infrai.cc/llms.txt
